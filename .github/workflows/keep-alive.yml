@@ -1,0 +1,21 @@
+name: Keep-alive (Render + Supabase)
+
+# Mantém o backend (Render free) acordado e o banco (Supabase free) com
+# atividade real, pra evitar o "sono" por inatividade dos dois planos
+# gratuitos (ver seção 3 do CLAUDE.md). Bate em /v1/health/db, que faz uma
+# query de verdade no Postgres (não é só um ping HTTP vazio) — por isso
+# conta como atividade real pro Supabase, não só pro Render.
+#
+# Repositório público: minutos de Actions aqui são ilimitados/gratuitos.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar /v1/health/db
+        run: |
+          curl -fsS --max-time 90 https://daleh-fx5c.onrender.com/v1/health/db
