@@ -80,8 +80,16 @@ Postgres é desligado). O sintoma é o backend crashar no boot com
 API: `POST https://api.supabase.com/v1/projects/{ref}/restore` (leva uns
 10-15 min pra voltar a `ACTIVE_HEALTHY`). Depois de reativar, disparar um
 deploy novo no Render (o deploy que rodou enquanto o banco tava caindo
-falha/trava). Isso vai continuar acontecendo entre sessões distantes até o
-projeto ter tráfego real ou virar um plano pago.
+falha/trava).
+
+**Mitigado desde 2026-12-07** por `.github/workflows/keep-alive.yml`: um
+cron do GitHub Actions bate em `GET /v1/health/db` a cada 10 minutos — esse
+endpoint (`src/health.controller.ts`) faz uma query real no Postgres (não é
+só HTTP vazio), então conta como atividade de verdade pro Supabase, e
+qualquer requisição já evita o "sono" de 15min do Render (free). Repositório
+é público, então os minutos do Actions são ilimitados/gratuitos. Se mesmo
+assim o banco pausar (ex: workflow desabilitado, ou pausa manual pelo
+dashboard), o procedimento de reativação acima continua valendo.
 
 ---
 
