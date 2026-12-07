@@ -1,6 +1,6 @@
-# Política de Privacidade do DALEH — RASCUNHO
+# Política de Privacidade do DALEH
 
-> **Este é um rascunho técnico pra revisão jurídica antes de publicar.** Foi montado só a partir dos dados que o código do DALEH efetivamente coleta e dos serviços externos que ele efetivamente usa (confirmado olhando `prisma/schema.prisma` e as dependências reais do projeto) — nada aqui foi inventado ou "preenchido por precaução". Antes de publicar, um advogado precisa revisar a redação final e confirmar adequação à LGPD e às políticas de Data Safety da Google Play.
+> **Status: publicada.** Montada só a partir dos dados que o código do DALEH efetivamente coleta e dos serviços externos que ele efetivamente usa (confirmado olhando `prisma/schema.prisma` e as dependências reais do projeto) — nada aqui foi inventado ou "preenchido por precaução". Publicada em `https://daleh-web.onrender.com/privacidade.html` por decisão do fundador em 2026-12-07, **sem revisão por advogado** — risco assumido conscientemente, não uma omissão. Se a revisão jurídica acontecer depois e pedir mudanças, atualizar os dois lugares (este arquivo e `daleh-web/public/privacidade.html`).
 
 **Última atualização:** 10 de novembro de 2026
 
