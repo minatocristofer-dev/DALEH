@@ -14,9 +14,9 @@
 
 ## Descrições
 
-**Descrição curta** (74/80 caracteres):
+**Descrição curta** (64/80 caracteres):
 
-> Organize peladas, gerencie seu time e reserve quadras — tudo em um só app.
+> Seu jogo, sua história: confirme presença, jogue, registre tudo.
 
 **Descrição longa** (1886/4000 caracteres):
 
