@@ -30,13 +30,13 @@
 - [x] `applicationId` definitivo: `com.dalehapp.daleh` (marcado no código como "não trocar depois de publicado")
 - [x] Permissões mínimas no `AndroidManifest.xml`: só `INTERNET` e `CAMERA` — nenhuma permissão desnecessária (sem localização/armazenamento/contatos)
 - [x] Ícone adaptativo gerado (`flutter_launcher_icons`, fundo preto + escudo DALEH) — arquivos confirmados em `mipmap-*`
-- [ ] `compileSdk`/`minSdk`/`targetSdk` numéricos — ver seção 20 (Testes), resolvidos depois da instalação do Flutter local
+- [x] `compileSdk`/`minSdk`/`targetSdk` numéricos — confirmado em 2026-12-09 via Flutter 3.50.0 (stable): `compileSdk=36`, `targetSdk=36` (Android 16), `minSdk=24` — acima de qualquer mínimo exigido pela Play Store hoje
 
 ## 5. Build
 
-- [ ] `flutter analyze`/`flutter test` — ver seção 20
+- [x] `flutter analyze`/`flutter test` — 267/267 testes Flutter e 206/206 testes de backend passando, `flutter analyze` limpo (só avisos info-level pré-existentes) — confirmado em 2026-12-09
 - [x] `flutter build apk --debug` confirmado funcionando (usado pros testes em dispositivo real ao longo do projeto)
-- [x] `flutter build appbundle --release` confirmado funcionando (07/11/2026), assinado com a keystore de release real — `.aab` pronto pra upload no Play Console (`C:\Users\minat\Downloads\DALEH-release.aab`)
+- [x] `flutter build appbundle --release` confirmado funcionando, assinado com keystore real (recriada em 07/12/2026, a anterior foi perdida — ver `docs/PLAYSTORE_SUBMISSION_DATA.md`) — certificado verificado com `keytool -printcert`. `.aab` pronto pra upload no Play Console: `C:\Users\minat\OneDrive\Área de Trabalho\DALEH-release.aab`
 
 ## 6. Autenticação
 
@@ -90,8 +90,8 @@
 
 ## 15. Privacidade/termos
 
-- [x] Política de Privacidade **publicada** e no ar: `https://daleh-web.onrender.com/privacidade.html` (fonte em `docs/PRIVACY_POLICY_DRAFT.md`), e-mail de suporte real já preenchido (`appdaleh@gmail.com`) — pronta pro campo "Política de Privacidade" do Play Console. Ainda sem revisão jurídica.
-- [ ] `docs/TERMS_OF_USE_DRAFT.md` — rascunho existe, ainda **não publicado** em URL pública (candidato natural: `daleh-web/public/termos.html`, mesmo padrão da política)
+- [x] Política de Privacidade **publicada** e no ar: `https://daleh-web.onrender.com/privacidade.html` (fonte em `docs/PRIVACY_POLICY_DRAFT.md`), e-mail de suporte real já preenchido (`appdaleh@gmail.com`) — pronta pro campo "Política de Privacidade" do Play Console. Publicada sem revisão jurídica, por decisão explícita do fundador (2026-12-07).
+- [x] Termos de Uso **publicados** e no ar: `https://daleh-web.onrender.com/termos.html` (fonte em `docs/TERMS_OF_USE_DRAFT.md`) — achado já publicado numa checagem em 2026-12-09, mesma decisão da política acima (sem revisão jurídica, risco assumido).
 
 ## 16. Analytics
 

@@ -1,8 +1,8 @@
-# Termos de Uso do DALEH — RASCUNHO
+# Termos de Uso do DALEH
 
-> **Rascunho técnico pra revisão jurídica.** Reflete só o que o DALEH realmente faz hoje (confirmado no código) — nenhuma funcionalidade futura (marketplace, pagamentos online, campeonatos) está descrita aqui.
+> **Status: publicada.** Reflete só o que o DALEH realmente faz hoje (confirmado no código) — nenhuma funcionalidade futura (marketplace, pagamentos online, campeonatos) está descrita aqui. Já estava publicada em `https://daleh-web.onrender.com/termos.html` (datada de 15/11/2026), achado numa checagem de prontidão em 2026-12-09 — mesma decisão já tomada pro [[PRIVACY_POLICY_DRAFT]] (publicar sem revisão por advogado, risco assumido conscientemente). Se a revisão jurídica acontecer depois e pedir mudanças, atualizar os dois lugares (este arquivo e `daleh-web/public/termos.html`).
 
-**Última atualização:** [preencher na publicação]
+**Última atualização:** 15 de novembro de 2026
 
 ## 1. Sobre o DALEH
 
