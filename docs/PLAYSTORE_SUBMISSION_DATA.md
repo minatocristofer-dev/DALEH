@@ -99,7 +99,7 @@ Fornecer uma conta de teste pronta, por exemplo (ver `scripts/seed-qa.ts`):
 ## Build
 
 - Faixa de teste: Interno (closed testing) — primeiro passo antes de qualquer teste fechado maior
-- Formato: Android App Bundle (`.aab`) assinado com a chave de upload — **confirmado funcionando em 07/11/2026**: keystore real existe, `flutter build appbundle --release` gera `app-release.aab` assinado de verdade (certificado `CN=DALEH, O=DALEH, Santa Maria/RS/BR`), não mais a chave de debug. Build mais recente salvo em `C:\Users\minat\Downloads\DALEH-release.aab`.
+- Formato: Android App Bundle (`.aab`) assinado com a chave de upload — **keystore recriada em 07/12/2026** (a de 07/11 foi perdida — sumiu de `C:\Users\minat\Downloads\`, lixeira já vazia quando percebido; como nada tinha sido enviado ao Play Console ainda, gerar uma nova não teve nenhum custo). Keystore nova em `C:\Users\minat\OneDrive\Área de Trabalho\keystore-daleh\daleh-release-2026.jks` (senha em `daleh-app/android/key.properties`, git-ignorado) — **fazer backup dessa chave em um segundo lugar** (gerenciador de senhas, pendrive), ela nunca pode ser perdida de novo depois do primeiro upload real. `flutter build appbundle --release` confirmado funcionando, certificado real (`CN=DALEH, O=DALEH, Santa Maria/RS/BR`, válido até 2054) verificado com `keytool -printcert -jarfile`. Build mais recente salvo em `C:\Users\minat\OneDrive\Área de Trabalho\DALEH-release.aab`, reflete todo o código até o commit `e640b5c`.
 
 ## Assets de loja
 
