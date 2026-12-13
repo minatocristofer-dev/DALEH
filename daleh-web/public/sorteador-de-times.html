@@ -290,9 +290,32 @@
 
   function teamSize(t){ return (t.keeper ? 1 : 0) + t.players.length; }
 
-  function montarTimes(jogadores, goleiros, capitaes, n){
+  function normalizarNome(nome){ return nome.trim().toLowerCase(); }
+
+  function semDuplicatas(lista){
+    var vistos = {};
+    return lista.filter(function(nome){
+      var chave = normalizarNome(nome);
+      if (vistos[chave]) return false;
+      vistos[chave] = true;
+      return true;
+    });
+  }
+
+  function montarTimes(jogadoresBrutos, goleirosBrutos, capitaesBrutos, n){
     var teams = [];
     for (var i = 0; i < n; i++) teams.push({ name: null, captain: null, keeper: null, players: [] });
+
+    // Goleiros e capitães podem se sobrepor entre si (ex: goleiro que também é
+    // capitão) — isso é tratado mais abaixo. O que não pode é um desses nomes
+    // aparecer de novo na lista genérica de jogadores, senão vira pessoa duplicada.
+    var goleiros = semDuplicatas(goleirosBrutos);
+    var capitaes = semDuplicatas(capitaesBrutos);
+    var especiais = {};
+    goleiros.concat(capitaes).forEach(function(nome){ especiais[normalizarNome(nome)] = true; });
+    var jogadores = semDuplicatas(jogadoresBrutos.filter(function(nome){
+      return !especiais[normalizarNome(nome)];
+    }));
 
     var goleirosEmbaralhados = shuffle(goleiros);
     goleirosEmbaralhados.forEach(function(nome){
@@ -303,13 +326,23 @@
       else candidatos[0].players.push(nome);
     });
 
+    // Capitães que já têm time fixo (porque também são goleiro de alguém) são
+    // resolvidos ANTES dos capitães "livres" — senão a ordem do sorteio podia
+    // fazer um capitão livre roubar o time de quem já estava garantido nele.
     var capitaesEmbaralhados = shuffle(capitaes);
+    var capitaesComTimeFixo = [];
+    var capitaesLivres = [];
     capitaesEmbaralhados.forEach(function(nome){
+      var jaColocado = teams.some(function(t){ return t.keeper === nome || t.players.indexOf(nome) !== -1; });
+      (jaColocado ? capitaesComTimeFixo : capitaesLivres).push(nome);
+    });
+
+    capitaesComTimeFixo.forEach(function(nome){
       var timeExistente = teams.filter(function(t){ return t.keeper === nome || t.players.indexOf(nome) !== -1; })[0];
-      if (timeExistente) {
-        if (!timeExistente.captain) timeExistente.captain = nome;
-        return;
-      }
+      if (timeExistente && !timeExistente.captain) timeExistente.captain = nome;
+    });
+
+    capitaesLivres.forEach(function(nome){
       var semCapitao = teams.filter(function(t){ return !t.captain; });
       if (semCapitao.length) {
         semCapitao.sort(function(a, b){ return teamSize(a) - teamSize(b); });
